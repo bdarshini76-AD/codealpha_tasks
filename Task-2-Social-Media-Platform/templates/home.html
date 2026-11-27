@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h1>Welcome to Social Media Platform</h1>
+    <p>Connect, share and interact with people.</p>
+
+    {% if user.is_authenticated %}
+        <h3>Hello, {{ user.username }}!</h3>
+
+        <a href="{% url 'create_post' %}" class="btn">
+            Create New Post
+        </a>
+    {% else %}
+        <p>Please login to create posts.</p>
+        <a href="{% url 'login' %}" class="btn">Login</a>
+    {% endif %}
+</div>
+
+<hr>
+
+<h2>Recent Posts</h2>
+
+{% for post in posts %}
+
+    <div class="post-card">
+
+        <!-- POST AUTHOR AND FOLLOW BUTTON -->
+
+        <div class="post-header">
+
+            <h3>
+                <a href="{% url 'profile' post.author.username %}">
+                    {{ post.author.username }}
+                </a>
+            </h3>
+
+            {% if user.is_authenticated and user != post.author %}
+
+                {% if post.author.id in following_ids %}
+                    <form method="POST"
+                          action="{% url 'follow_user' post.author.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Unfollow</button>
+                    </form>
+                {% else %}
+                    <form method="POST"
+                          action="{% url 'follow_user' post.author.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Follow</button>
+                    </form>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+        <!-- POST CONTENT -->
+
+        <p>{{ post.content }}</p>
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}"
+                 alt="Post image"
+                 style="max-width: 100%;">
+        {% endif %}
+
+        <small>{{ post.created_at }}</small>
+
+        <p>❤️ {{ post.likes.count }} Likes</p>
+        <p>💬 {{ post.comments.count }} Comments</p>
+
+        <!-- LIKE / UNLIKE BUTTON -->
+
+        {% if user.is_authenticated %}
+            <form method="POST"
+                  action="{% url 'like_post' post.id %}">
+                {% csrf_token %}
+                <button type="submit">
+                    ❤️ Like / Unlike
+                </button>
+            </form>
+        {% else %}
+            <p>
+                <a href="{% url 'login' %}">Login to Like</a>
+            </p>
+        {% endif %}
+
+        <hr>
+
+        <!-- COMMENT FORM -->
+
+        <h4>Comments</h4>
+
+        {% if user.is_authenticated %}
+            <form method="POST"
+                  action="{% url 'add_comment' post.id %}">
+                {% csrf_token %}
+
+                <input type="text"
+                       name="content"
+                       placeholder="Write a comment..."
+                       required>
+
+                <button type="submit">Comment</button>
+            </form>
+        {% else %}
+            <p>
+                <a href="{% url 'login' %}">
+                    Login to comment
+                </a>
+            </p>
+        {% endif %}
+
+        <!-- DISPLAY COMMENTS -->
+
+        {% for comment in post.comments.all %}
+            <div class="comment">
+                <strong>{{ comment.user.username }}:</strong>
+                {{ comment.content }}
+            </div>
+        {% empty %}
+            <p>No comments yet. Be the first to comment!</p>
+        {% endfor %}
+
+    </div>
+
+{% empty %}
+
+    <p>No posts available. Be the first to share something!</p>
+
+{% endfor %}
+
+{% endblock %}

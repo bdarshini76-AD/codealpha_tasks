@@ -1,0 +1,155 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <!-- PROFILE HEADER -->
+
+    <div class="profile-card">
+
+        <!-- PROFILE PICTURE -->
+
+        {% if profile.profile_picture and profile.profile_picture.name != 'default.jpg' %}
+
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="Profile Picture"
+                 class="profile-image">
+
+        {% else %}
+
+            <div class="profile-placeholder">
+                {{ profile_user.username|first|upper }}
+            </div>
+
+        {% endif %}
+
+        <!-- USER DETAILS -->
+
+        <h1>{{ profile_user.username }}</h1>
+
+        <p class="profile-bio">
+            {{ profile.bio|default:"No bio added yet." }}
+        </p>
+
+        <p class="profile-location">
+            📍 {{ profile.location|default:"Location not specified" }}
+        </p>
+
+        <!-- PROFILE STATISTICS -->
+
+        <div class="profile-stats">
+
+            <div class="stat-box">
+                <h2>{{ posts.count }}</h2>
+                <p>Posts</p>
+            </div>
+
+            <a href="{% url 'followers' profile_user.username %}">
+                <div class="stat-box">
+                    <h2>{{ followers_count }}</h2>
+                    <p>Followers</p>
+                </div>
+            </a>
+
+            <a href="{% url 'following' profile_user.username %}">
+                <div class="stat-box">
+                    <h2>{{ following_count }}</h2>
+                    <p>Following</p>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- PROFILE ACTION BUTTONS -->
+
+        <div class="profile-actions">
+
+            {% if user == profile_user %}
+
+                <a href="{% url 'edit_profile' %}" class="btn">
+                    ✏️ Edit Profile
+                </a>
+
+            {% else %}
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'follow_user' profile_user.id %}">
+
+                        {% csrf_token %}
+
+                        {% if is_following %}
+                            <button type="submit" class="btn">
+                                Unfollow
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn">
+                                + Follow
+                            </button>
+                        {% endif %}
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="btn">
+                        Login to Follow
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- USER POSTS SECTION -->
+
+    <div class="user-posts-section">
+
+        <h2>📸 {{ profile_user.username }}'s Posts</h2>
+
+        {% for post in posts %}
+
+            <div class="post-card">
+
+                <p>{{ post.content }}</p>
+
+                {% if post.image %}
+
+                    <img src="{{ post.image.url }}"
+                         alt="Post Image"
+                         class="post-image">
+
+                {% endif %}
+
+                <small>{{ post.created_at }}</small>
+
+                <div class="post-stats">
+
+                    <span>❤️ {{ post.likes.count }} Likes</span>
+
+                    <span>💬 {{ post.comments.count }} Comments</span>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-posts">
+                <h3>No Posts Yet</h3>
+                <p>This user has not shared anything yet.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

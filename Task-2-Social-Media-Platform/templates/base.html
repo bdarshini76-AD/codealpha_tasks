@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Social Media Platform{% endblock %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SocialConnect</h2>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <span>Welcome, {{ user.username }}</span>
+
+                <!-- NOTIFICATION BELL -->
+                <a href="{% url 'notifications' %}" class="notification-link">
+                    🔔 Notifications
+
+                    {% if unread_notifications_count > 0 %}
+                        <span class="notification-badge">
+                            {{ unread_notifications_count }}
+                        </span>
+                    {% endif %}
+                </a>
+
+                <!-- MESSAGES WITH UNREAD COUNT -->
+                <a href="{% url 'inbox' %}" class="notification-link">
+                    💬 Messages
+
+                    {% if unread_messages_count > 0 %}
+                        <span class="notification-badge">
+                            {{ unread_messages_count }}
+                        </span>
+                    {% endif %}
+                </a>
+
+                <!-- LOGOUT -->
+                <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 SocialConnect. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

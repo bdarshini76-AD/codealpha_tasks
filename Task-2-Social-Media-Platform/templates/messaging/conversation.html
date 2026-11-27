@@ -1,0 +1,87 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>💬 {{ other_user.username }}</h2>
+        <a href="{% url 'inbox' %}" class="btn">Back to Inbox</a>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+
+        {% for message in messages %}
+
+            {% if message.sender == request.user %}
+
+                <div class="message-row sent">
+                    <div class="message-bubble sent-bubble">
+                        <p>{{ message.content }}</p>
+                        <small>
+                            {{ message.created_at|date:"h:i A" }}
+                            {% if message.is_read %} ✓✓ {% else %} ✓ {% endif %}
+                        </small>
+                    </div>
+                </div>
+
+            {% else %}
+
+                <div class="message-row received">
+                    <div class="message-bubble received-bubble">
+                        <p>{{ message.content }}</p>
+                        <small>
+                            {{ message.created_at|date:"h:i A" }}
+                        </small>
+                    </div>
+                </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <p class="no-messages">
+                Start your conversation! 👋
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="chat-input-area">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea
+                name="content"
+                placeholder="Type a message..."
+                rows="1"
+                required
+            ></textarea>
+
+            <button type="submit">Send ➤</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- AUTOMATIC SCROLLING -->
+<script>
+    function scrollToLatestMessage() {
+        const chatMessages = document.getElementById('chatMessages');
+
+        if (chatMessages) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    window.addEventListener('load', function () {
+        requestAnimationFrame(scrollToLatestMessage);
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <h1>{{ profile_user.username }}'s Followers</h1>
+
+        <p>People who follow this account</p>
+
+    </div>
+
+    <div class="user-posts-section">
+
+        {% for person in people %}
+
+            <div class="post-card">
+
+                <h3>
+                    <a href="{% url 'profile' person.username %}">
+                        {{ person.username }}
+                    </a>
+                </h3>
+
+                <a href="{% url 'profile' person.username %}" class="btn">
+                    View Profile
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-posts">
+                <h3>No Followers Yet</h3>
+                <p>Nobody follows this account yet.</p>
+            </div>
+
+        {% endfor %}
+
+        <a href="{% url 'profile' profile_user.username %}" class="btn">
+            Back to Profile
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

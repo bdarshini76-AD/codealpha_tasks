@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login - SocialConnect{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+    <h2>Welcome Back!</h2>
+    <p>Login to your SocialConnect account.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="auth-link">
+        Don't have an account?
+        <a href="{% url 'register' %}">Register here</a>
+    </p>
+</div>
+
+{% endblock %}
