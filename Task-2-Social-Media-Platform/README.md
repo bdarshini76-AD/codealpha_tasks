@@ -4,8 +4,6 @@
 
 SocialConnect is a Django-based social media web application that allows users to connect, share posts, interact with others, and communicate through private messages.
 
-The application provides an interactive social networking experience with user profiles, posts, notifications, and private messaging.
-
 ## Features
 
 - User Registration and Login
@@ -37,14 +35,14 @@ The application provides an interactive social networking experience with user p
 ## Project Structure
 
 ```text
-CodeAlpha_Social_Media_Platform/
-│
+Task-2-Social-Media-Platform/
 ├── accounts/
 ├── messaging/
 ├── posts/
 ├── socialmedia_config/
 ├── templates/
 ├── static/
+├── media/
 ├── screenshots/
 ├── manage.py
 ├── requirements.txt
@@ -56,13 +54,13 @@ CodeAlpha_Social_Media_Platform/
 ### 1. Clone the Repository
 
 ```bash
-git clone "https://github.com/abhishekbiradar883-tech/CodeAlpha_Social_Media_Platform-5..git"
+git clone https://github.com/bdarshini76-AD/codealpha_tasks.git
 ```
 
-### 2. Open Project Folder
+### 2. Open Task 2 Folder
 
 ```bash
-cd "CodeAlpha_Social_Media_Platform-5."
+cd codealpha_tasks/Task-2-Social-Media-Platform
 ```
 
 ### 3. Create Virtual Environment
@@ -110,29 +108,4 @@ http://127.0.0.1:8000/
 ![Registration Page](screenshots/REG.png)
 
 ### Login Page
-![Login Page](screenshots/LOG%20IN.png)
-
-### User Profile
-![User Profile](screenshots/PROFILE.png)
-
-### Posts
-![Posts](screenshots/posts.png)
-
-### Notifications
-![Notifications](screenshots/notifications.png)
-
-### Private Messaging
-![Private Messaging](screenshots/msgs.png)
-
-### Mobile View
-![Mobile View](screenshots/mobile%20view.png)
-
-## Project Purpose
-
-This project was developed as part of the CodeAlpha Internship to demonstrate practical web development skills using Python and Django.
-
-It demonstrates user authentication, database management, CRUD operations, social interactions, image uploads, and private communication.
-
-## Developed By
-
-**Darshini**
+![Login Page](screenshots/LOG%20IN.png
